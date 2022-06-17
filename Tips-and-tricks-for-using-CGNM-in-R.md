@@ -13,7 +13,7 @@ If you have been using CGNM GUI software [http://www.bluetree.me/CGNmethod_for_P
 * 並列化はされていない（ODE評価が高速なためCGNM for PBPKmodelソフトウェアでやるよりも高速かと思います。）
 
 # RxODE package installation tips (Beginners may want to start here!)
-1. GUI で自動生成された "rscript_CGNM_with_RxODEmodel" を開いて、１行ごと"Run" をクリック。error が出ないかチェックする。(errors はConsole画面に表示される)
+1. GUI で自動生成された "rscript_CGNM_with_RxODEmodel" を開いて、１行ごと"Run" をクリック（全て指定してRunをすることも可能ですが、エラーが出た場合どこの段階でエラーになったのかが分かりづらいので、最初は１行ごとrunしていってください）。error が出ないかチェックする。(errors はConsole画面に表示される)
 2. "object 'model' not found" と表示されたら RxODE() が動いていない可能性あり。→１行目~model=RxODE(model_text)を選択してRunし error再確認 (errorをネットで検索して解決を試みても良い)
 
 `エラーパターン①`

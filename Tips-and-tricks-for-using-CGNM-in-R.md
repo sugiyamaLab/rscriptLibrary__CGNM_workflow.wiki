@@ -10,7 +10,7 @@ If you have been using CGNM GUI software [http://www.bluetree.me/CGNmethod_for_P
 
 ## CGNM GUI software　によって自動制作された R script を使う上での注意点
 * CGNM for PBPKmodelソフトウェアから自動的に作成されるRxODEのモデルはbolus投与にのみ対応, (infusionの場合はRxODEのマニュアルを元に手動で直してください）
-* 並列化はされていない（ODE評価が高速なためCGNM for PBPKmodelソフトウェアでやるよりも高速かと思います。）
+* 並列化はされていない（ODE評価が高速なためGUIソフトウェアでやるよりも高速かと思います。）
 
 # RxODE package installation tips (Beginners may want to start here!)
 1. GUI で自動生成された "rscript_CGNM_with_RxODEmodel" を開いて、１行ごと"Run" をクリック（全て指定してRunをすることも可能ですが、エラーが出た場合どこの段階でエラーになったのかが分かりづらいので、最初は１行ごとrunしていってください）。error が出ないかチェックする。(errors はConsole画面に表示される)
@@ -24,6 +24,8 @@ PreciseSums のバージョン違い
 `エラーパターン②`
 コンパイラが gcc ではなく clang になっている
 
-
+# やりがちなミス
+## Working directory の設置を忘れて、CGNM_logなどを紛失する。
+Rにはworking directory　という観念があり、そこで指定したフォルダー内でsaveやloadを行う、なので、そのworking directory を間違えたところでスクリプトを走らせると、間違った計算結果のデータを読み込んでしまったり、また計算結果を意図せず上書きしてしまうことがある。ですのでworking directoryを確認してから作業を開始する必要があります。
 
 

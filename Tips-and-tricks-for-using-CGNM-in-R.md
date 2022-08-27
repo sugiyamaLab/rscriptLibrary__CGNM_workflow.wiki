@@ -4,6 +4,7 @@
 
 `エラーパターン①`
 PreciseSums のバージョン違い
+→require(devtools)
 →remove.packages("PreciseSums")
 →install_version("PreciseSums", version = "0.4", repos = "http://cran.us.r-project.org")
 

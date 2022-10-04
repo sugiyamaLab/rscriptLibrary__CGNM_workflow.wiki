@@ -16,4 +16,5 @@ If you have been using CGNM GUI software [http://www.bluetree.me/CGNmethod_for_P
 
 ## CGNM GUI software　によって自動制作された R script を使う上での注意点
 * CGNM for PBPKmodelソフトウェアから自動的に作成されるRxODEのモデルはbolus投与にのみ対応, (infusionの場合はRxODEのマニュアルを元に手動で直してください）
+* observation があまりに多い場合は改行が必要
 * 並列化はされていない（ODE評価が高速なためGUIソフトウェアでやるよりも高速かと思います。）

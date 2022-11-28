@@ -5,12 +5,17 @@ install.packages(https://cran.r-project.org/src/contrib/Archive/RxODE/RxODE_1.1.
 2. "object 'model' not found" と表示されたら RxODE() が動いていない可能性あり。→１行目~model=RxODE(model_text)を選択してRunし error再確認 (errorをネットで検索して解決を試みても良い)
 
 `エラーパターン①`
+gfortran が PC に入っていない (Rstudio の console に "gfortran:No such file or directory"と表示される)
+→Rstudio の Terminal を使って gfortran, gcc をインストールする
+http://www.compe.media.kyoto-u.ac.jp/syoseki/mac/mac-gfortran.html
+
+`エラーパターン②`
 PreciseSums のバージョン違い
 →require(devtools)
 →remove.packages("PreciseSums")
 →install_version("PreciseSums", version = "0.4", repos = "http://cran.us.r-project.org")
 
-`エラーパターン②`
+`エラーパターン③`
 コンパイラが gcc ではなく clang になっている (以下 mac における対処)
 1. terminalを開く→Run: which gcc→clang が出てきたら gcc の代わりにclangで動かそうとしている https://www.nistara.net/post/compile-issues-r/
 2. terminal で brew を使えるようにする Run: /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"

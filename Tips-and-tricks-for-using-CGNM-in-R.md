@@ -1,4 +1,4 @@
-# RxODE package installation tips (Beginners may want to start here!)
+# RxODE package installation tips (Macでmodelが認識されないエラーが表示されるケース)
 0. RxODE インストール方法; Consoleに以下を入力
 install.packages("https://cran.r-project.org/src/contrib/Archive/RxODE/RxODE_1.1.5.tar.gz",repos=NULL, type="source")
 1. GUI で自動生成された "rscript_CGNM_with_RxODEmodel" を開いて、１行ごと"Run" をクリック（全て指定してRunをすることも可能ですが、エラーが出た場合どこの段階でエラーになったのかが分かりづらいので、最初は１行ごとrunしていってください）。error が出ないかチェックする。(errors はConsole画面に表示される)

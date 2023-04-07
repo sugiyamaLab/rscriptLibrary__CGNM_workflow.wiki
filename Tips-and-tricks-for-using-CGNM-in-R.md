@@ -18,7 +18,10 @@ PreciseSums のバージョン違い
 `エラーパターン③`
 コンパイラが gcc ではなく clang になっている (以下 mac における対処)
 1. terminalを開く→Run: which gcc→clang が出てきたら gcc の代わりにclangで動かそうとしている https://www.nistara.net/post/compile-issues-r/
-2. terminal で brew を使えるようにする Run: /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
+2. terminal で brew を使えるようにする Run: /bin/bash (https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
+シェルをbashに変更できない場合はターミナルの設定あるいはmacの環境設定から変更できる(google検索すれば出てくる)
+'chsh -s /bin/bash'を走らせればbashがインストールされるはず。終わったらcontrol + d でlogoutしてあげて、command + w でターミナルを終了。
+
 3. brew install gcc で gcc をダウンロード
 4. brew info gcc→version 確認→which gcc-11 (ver 11 の場合) で gcc-11 の場所を確認
 5. dir.create('~/.R'), file.create('~/.R/Makevars') で .R/Makevars を作る

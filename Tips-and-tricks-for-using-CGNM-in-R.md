@@ -25,6 +25,8 @@ PreciseSums のバージョン違い
 3. brew install gcc で gcc をダウンロード
 4. brew info gcc→version 確認→which gcc-11 (ver 11 の場合) で gcc-11 の場所を確認
 5. dir.create('~/.R'), file.create('~/.R/Makevars') で .R/Makevars を作る
+(ターミナルではなくRstudioのfilesから /.R を開き、Makevarsという名前のtext fileを作成。)
+https://stackoverflow.com/questions/58794036/what-where-is-the-r-makevars-file
 6. R studio で~/.R/Makevarsを開いて CC=/opt/homebrew/bin/gcc-11 (which gcc-11 で出てきた directory) とする (これが CC=clangになってると動かない)
 https://heavywatal.github.io/rstats/config.html
 

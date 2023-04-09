@@ -29,6 +29,7 @@ PreciseSums のバージョン違い
 https://stackoverflow.com/questions/58794036/what-where-is-the-r-makevars-file
 6. R studio で~/.R/Makevarsを開いて CC=/opt/homebrew/bin/gcc-11 (which gcc-11 で出てきた directory) とする (これが CC=clangになってると動かない)
 https://heavywatal.github.io/rstats/config.html
+7. xcode-selectを削除して再インストール
 
 http://www.compe.media.kyoto-u.ac.jp/syoseki/mac/mac-gfortran.html
 gcc ver 12 の場合：https://www.meganii.com/blog/2019/12/03/how-to-install-an-older-version-of-a-homebrew-package/

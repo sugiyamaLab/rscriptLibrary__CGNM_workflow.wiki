@@ -34,10 +34,15 @@ alias gcc='/opt/homebrew/bin/gcc-11'
 7.gcc --version を読み込んで gcc-11 が出てくることを確認できればOK
 
 **以下参考リンク（特に上位２つ）
+
 **http://www.compe.media.kyoto-u.ac.jp/syoseki/mac/mac-gfortran.html**
+
 **https://psipsina.jp/note/mac/use_gcc.html**
+
 https://stackoverflow.com/questions/58794036/what-where-is-the-r-makevars-file
+
 https://heavywatal.github.io/rstats/config.html
+
 https://www.meganii.com/blog/2019/12/03/how-to-install-an-older-version-of-a-homebrew-package/
 
 

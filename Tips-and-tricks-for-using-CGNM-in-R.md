@@ -36,6 +36,8 @@ https://psipsina.jp/note/mac/use_gcc.html
 http://www.compe.media.kyoto-u.ac.jp/syoseki/mac/mac-gfortran.html
 gcc ver 12 の場合：https://www.meganii.com/blog/2019/12/03/how-to-install-an-older-version-of-a-homebrew-package/
 
+brew install gcc@11 で gcc version 11 をインストール
+
 # 雑記
 ## やりがちなミス：Working directory の設置を忘れて、CGNM_logなどを紛失する。
 Rにはworking directory　という観念があり、そこで指定したフォルダー内でsaveやloadを行う、なので、そのworking directory を間違えたところでスクリプトを走らせると、間違った計算結果のデータを読み込んでしまったり、また計算結果を意図せず上書きしてしまうことがある。ですのでworking directoryを確認してから作業を開始する必要があります。

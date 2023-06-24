@@ -14,29 +14,32 @@ PreciseSums のバージョン違い
 →require(devtools)
 →remove.packages("PreciseSums")
 →install_version("PreciseSums", version = "0.4", repos = "http://cran.us.r-project.org")
+こちらのリンク（https://cran.r-project.org/src/contrib/Archive/PreciseSums/）からversion0.4をPCにダウンロードして手動でRStudioにpackageをインストールしても良い。
 
 `エラーパターン③`
-コンパイラが gcc ではなく clang になっている (以下 mac における対処)
-1. terminalを開く→Run: which gcc→clang が出てきたら gcc の代わりにclangで動かそうとしている https://www.nistara.net/post/compile-issues-r/
-2. terminal で brew を使えるようにする Run: /bin/bash (https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
+コンパイラが gcc-11 ではなく clang になっている (以下 mac における対処)
+1. terminalを開く→Run: which gcc→clang が出てきたら gcc の代わりにclangで動かそうとしている (https://www.nistara.net/post/compile-issues-r/)
+2. terminal で brew を使えるようにする Run: /bin/bash (https://raw.githubusercontent.com/Homebrew/install/master/install.sh)
 シェルをbashに変更できない場合はターミナルの設定あるいはmacの環境設定から変更できる(google検索すれば出てくる)
 'chsh -s /bin/bash'を走らせればbashがインストールされるはず。終わったらcontrol + d でlogoutしてあげて、command + w でターミナルを終了。
 
-3. brew install gcc で gcc をダウンロード
+3. brew install gcc@11 で gcc-11 をダウンロード
 4. brew info gcc→version 確認→which gcc-11 (ver 11 の場合) で gcc-11 の場所を確認
-5. dir.create('~/.R'), file.create('~/.R/Makevars') で .R/Makevars を作る
-(ターミナルではなくRstudioのfilesから /.R を開き、Makevarsという名前のtext fileを作成。)
+→これが gcc-13 だと rxode　は動かないはず。
+5. Run : which gcc-{1..100} 
+gcc-11 の場所が表示されるはず。gcc-11 not found と書かれていれば gcc-11 はインストールされていない。
+6. vi ~/.bashrc
+alias gcc='/opt/homebrew/bin/gcc-11'
+の２行をRunする。画面が切り替わってしまったら"Shift+Z"を2回押して元の画面に戻る。Run: ~/.bashrc
+7.gcc --version を読み込んで gcc-11 が出てくることを確認できればOK
+
+**以下参考リンク（特に上位２つ）
+**http://www.compe.media.kyoto-u.ac.jp/syoseki/mac/mac-gfortran.html**
+**https://psipsina.jp/note/mac/use_gcc.html**
 https://stackoverflow.com/questions/58794036/what-where-is-the-r-makevars-file
-6. R studio で~/.R/Makevarsを開いて CC=/opt/homebrew/bin/gcc-11 (which gcc-11 で出てきた directory) とする (これが CC=clangになってると動かない)
 https://heavywatal.github.io/rstats/config.html
-7. xcode-selectを削除して再インストール
-http://www.compe.media.kyoto-u.ac.jp/syoseki/mac/mac-gfortran.html
+https://www.meganii.com/blog/2019/12/03/how-to-install-an-older-version-of-a-homebrew-package/
 
-https://psipsina.jp/note/mac/use_gcc.html
-http://www.compe.media.kyoto-u.ac.jp/syoseki/mac/mac-gfortran.html
-gcc ver 12 の場合：https://www.meganii.com/blog/2019/12/03/how-to-install-an-older-version-of-a-homebrew-package/
-
-brew install gcc@11 で gcc version 11 をインストール
 
 # 雑記
 ## やりがちなミス：Working directory の設置を忘れて、CGNM_logなどを紛失する。

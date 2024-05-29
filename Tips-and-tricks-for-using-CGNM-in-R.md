@@ -45,7 +45,8 @@ https://heavywatal.github.io/rstats/config.html
 
 https://www.meganii.com/blog/2019/12/03/how-to-install-an-older-version-of-a-homebrew-package/
 
-https://nishikiout.net/entry/2022/11/29/235406
+**https://nishikiout.net/entry/2022/11/29/235406**
+**https://qiita.com/DaikiSuyama/items/09f5aa399aad37783146**
 
 # 雑記
 ## やりがちなミス：Working directory の設置を忘れて、CGNM_logなどを紛失する。

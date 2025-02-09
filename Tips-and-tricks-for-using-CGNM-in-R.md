@@ -33,6 +33,34 @@ alias gcc='/opt/homebrew/bin/gcc-11'
 の２行をRunする。画面が切り替わってしまったら"Shift+Z"を2回押して元の画面に戻る。Run: ~/.bashrc
 7.gcc --version を読み込んで gcc-11 が出てくることを確認できればOK
 
+
+
+**ChatGPTによる回答 (コンパイラをgccにする方法)
+find /opt/homebrew/ -name "libemutls_w*"
+brew reinstall gcc
+export LDFLAGS="-L/opt/homebrew/opt/gcc/lib/gcc/$(brew list --versions gcc | awk '{print $2}' | cut -d. -f1)/"
+export CPPFLAGS="-I/opt/homebrew/opt/gcc/include"
+export PATH="/opt/homebrew/bin:$PATH"
+echo $LDFLAGS
+echo $CPPFLAGS
+export CC=/opt/homebrew/bin/gcc-14
+export CXX=/opt/homebrew/bin/g++-14
+export FC=/opt/homebrew/bin/gfortran
+export F77=/opt/homebrew/bin/gfortran
+export MAKE="make -j$(sysctl -n hw.logicalcpu)"
+echo $CC
+echo $CXX
+mkdir -p ~/.R
+nano ~/.R/Makevars
+CC=/opt/homebrew/bin/gcc-14
+CXX=/opt/homebrew/bin/g++-14
+FC=/opt/homebrew/bin/gfortran
+F77=/opt/homebrew/bin/gfortran
+CXXFLAGS=-O2 -Wall -mtune=native
+LDFLAGS=-L/opt/homebrew/Cellar/gcc/14.2.0_1/lib/gcc/current/gcc/aarch64-apple-darwin24/14/
+cat ~/.R/Makevars
+
+
 **以下参考リンク（特に上位２つ）
 
 **http://www.compe.media.kyoto-u.ac.jp/syoseki/mac/mac-gfortran.html**
